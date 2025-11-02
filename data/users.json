@@ -1,0 +1,16 @@
+[
+  {
+    "id": "u_owner_1",
+    "email": "owner@fastship.local",
+    "name": "Owner",
+    "role": "owner",
+    "password": "$2b$10$.jbFtDvKBOiLX5wZWpeq3udc7XYpLxldLYXJxBuy41gIaq3SXmxoe"
+  },
+  {
+    "id": "u_staff_1",
+    "email": "staff@fastship.local",
+    "name": "Staff",
+    "role": "staff",
+    "password": "$2b$10$EsSQBO2.FznOsfy9Q92R.uDX5RdvY8MhrPxmYCzovAtVaAjshHHdO"
+  }
+]

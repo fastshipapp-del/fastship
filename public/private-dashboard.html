@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FastShip — Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Welcome to FastShip Dashboard</h1>
+    <div>
+      <span id="userBadge" class="user-badge"></span>
+      <button id="logoutBtn"
+        onclick="fetch('/api/auth/logout',{method:'POST',credentials:'include'}).then(()=>location.href='/login.html')">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-target="view-dashboard">📊 Dashboard</button>
+    <button class="tab" data-target="view-stores">🏬 Stores</button>
+    <button class="tab" data-target="view-customers">👥 Customers</button>
+  </nav>
+
+  <main>
+    <!-- ===== DASHBOARD ===== -->
+    <section id="view-dashboard" class="view active">
+      <h2>📦 Overview & Insights</h2>
+      <div id="insightsBox" class="insights"></div>
+
+      <div class="filters">
+        <select id="filterStore"></select>
+        <input id="filterProduct" placeholder="Filter by product..." />
+        <select id="filterStatus">
+          <option>All</option>
+          <option>Processing</option>
+          <option>In Transit</option>
+          <option>Delivered</option>
+        </select>
+        <input type="date" id="filterStart" />
+        <input type="date" id="filterEnd" />
+        <button id="filterApply">Apply</button>
+        <button id="filterClear">Clear</button>
+      </div>
+
+      <div id="alertsBar" class="alerts hidden">
+        <h3>🚨 Alerts</h3>
+        <div id="alertsList"></div>
+        <button id="alertsRefresh">🔁 Refresh Alerts</button>
+      </div>
+
+      <h3>📦 Orders</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Product</th>
+              <th>Order</th>
+              <th>Arrival</th>
+              <th>Days</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+
+      <div class="kpi">
+        <p>Total Orders: <b id="totalOrders">0</b></p>
+        <p>Avg Days: <b id="avgDays">0</b></p>
+        <p>Best Store: <b id="bestStore">—</b></p>
+      </div>
+
+      <canvas id="trendChart" width="600" height="220"></canvas>
+      <canvas id="compareChart" width="600" height="220"></canvas>
+      <canvas id="heatmapChart" width="600" height="220"></canvas>
+
+      <div id="aiSummary" class="ai-summary"></div>
+
+      <div class="export-buttons">
+        <button id="exportCsv">Export CSV</button>
+        <button id="exportJson">Export JSON</button>
+        <button id="exportPdf">Export PDF</button>
+        <button id="refreshBtn">🔄 Refresh</button>
+        <button id="resetData">Reset Data</button>
+      </div>
+    </section>
+
+    <!-- ===== STORES ===== -->
+    <section id="view-stores" class="view">
+      <h2>🏬 Stores</h2>
+      <input id="storeSearch" placeholder="Search stores..." />
+      <button id="storeAddBtn">➕ Add Store</button>
+      <div id="storesGrid" class="grid"></div>
+
+      <div id="storeForm" class="modal hidden">
+        <h3>Store Form</h3>
+        <input id="sfName" placeholder="Name" />
+        <select id="sfPlatform">
+          <option>TikTokShop</option>
+          <option>AliExpress</option>
+          <option>Amazon</option>
+          <option>eBay</option>
+          <option>Temu</option>
+        </select>
+        <input id="sfUrl" placeholder="URL" />
+        <label><input type="checkbox" id="sfSync" checked /> Auto Sync</label>
+        <textarea id="sfNotes" placeholder="Notes..."></textarea>
+        <button id="sfSave">💾 Save</button>
+      </div>
+
+      <h3>Reliability Scores</h3>
+      <table>
+        <thead><tr><th>Store</th><th>Avg Days</th><th>On-Time</th><th>Score</th></tr></thead>
+        <tbody id="reliabilityTable"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== CUSTOMERS ===== -->
+    <section id="view-customers" class="view">
+      <h2>👥 Customers</h2>
+      <input id="custSearch" placeholder="Search customers..." />
+      <button id="custAddBtn">➕ Add Customer</button>
+      <div id="customersGrid" class="grid"></div>
+
+      <div id="custForm" class="modal hidden">
+        <h3>Customer Form</h3>
+        <input id="cfName" placeholder="Name" />
+        <input id="cfTikTok" placeholder="TikTok Handle" />
+        <input id="cfRegion" placeholder="Region" />
+        <textarea id="cfNotes" placeholder="Notes..."></textarea>
+        <button id="cfSave">💾 Save</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <label><input type="checkbox" id="themeToggle" /> Light Mode</label>
+  </footer>
+
+  <script src="/js/auth_guard.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
